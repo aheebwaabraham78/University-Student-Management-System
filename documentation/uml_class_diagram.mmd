@@ -1,0 +1,59 @@
+classDiagram
+    class Person {
+        <<abstract>>
+        -_first_name
+        -_last_name
+        -_email
+        +full_name
+        +display_details()*
+    }
+    class Student {
+        -_registration_number
+        -_year_of_study
+        +display_details()
+    }
+    class Lecturer {
+        +staff_number
+        +display_details()
+    }
+    class Administrator {
+        +username
+        +display_details()
+    }
+    class Department { +name +code }
+    class Programme { +department_id +name +code +duration_years }
+    class Course { +course_code +title +credit_units }
+    class Semester { +name +academic_year +status }
+    class Enrolment { +student_id +course_id +semester_id }
+    class Result { -_marks +grade +grade_point() }
+    class UserAccount {
+        +username
+        +email
+        -password_hash
+        +role
+        +is_active
+    }
+    class DatabaseManager { +connect() +initialize() }
+    class StudentManager { +create() +update() }
+    class EnrolmentManager { +create() }
+    class ResultsManager { +save() }
+
+    Person <|-- Student
+    Person <|-- Lecturer
+    Person <|-- Administrator
+    Administrator "1" -- "0..1" UserAccount : administrator login
+    Student "1" -- "0..1" UserAccount : student login
+    Lecturer "1" -- "0..1" UserAccount : lecturer login
+    Department "1" o-- "0..*" Programme
+    Department "1" o-- "0..*" Course
+    Department "1" o-- "0..*" Lecturer
+    Programme "1" o-- "0..*" Student
+    Department "1" o-- "0..*" Student
+    Lecturer "1" -- "0..*" Course
+    Student "1" -- "0..*" Enrolment
+    Course "1" -- "0..*" Enrolment
+    Semester "1" -- "0..*" Enrolment
+    Enrolment "1" -- "0..1" Result
+    DatabaseManager <.. StudentManager
+    DatabaseManager <.. EnrolmentManager
+    DatabaseManager <.. ResultsManager
