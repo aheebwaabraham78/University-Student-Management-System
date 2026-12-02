@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Departments{% endblock %}{% block content %}
+<h1 class="page-title">Departments</h1>
+<div class="row g-4"><div class="col-lg-8"><div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Code</th><th>Programmes</th><th>Students</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.code }}</td><td>{{ r.programme_count }}</td><td>{{ r.student_count }}</td></tr>{% else %}<tr><td colspan="4" class="empty">No departments found.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="col-lg-4"><form method="post" class="form-panel"><h2>Add department</h2><label class="form-label">Name</label><input class="form-control" name="name" required><label class="form-label mt-3">Code</label><input class="form-control" name="code" required><label class="form-label mt-3">Description</label><textarea class="form-control" name="description"></textarea><button class="btn btn-primary mt-3">Create</button></form></div></div>
+{% endblock %}

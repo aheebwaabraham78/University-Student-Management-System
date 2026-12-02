@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Account Login{% endblock %}
+{% block content %}
+<div class="login-page"><div class="login-card">
+  <h1>UNIVERSITY STUDENT MANAGEMENT SYSTEM</h1>
+  <div class="role-login-links">
+    <a class="{{ 'active' if selected_role=='administrator' }}" href="{{ url_for('role_login',role='administrator') }}">Administrator Login</a>
+    <a class="{{ 'active' if selected_role=='student' }}" href="{{ url_for('role_login',role='student') }}">Student Login</a>
+    <a class="{{ 'active' if selected_role=='lecturer' }}" href="{{ url_for('role_login',role='lecturer') }}">Lecturer Login</a>
+  </div>
+  <h2>{{ selected_role|title }} Login</h2>
+  <form method="post">
+    <input type="hidden" name="role" value="{{ selected_role }}">
+    <label class="form-label">Username</label><input class="form-control" name="username" required autocomplete="username">
+    <label class="form-label mt-3">Password</label><input class="form-control" type="password" name="password" required autocomplete="current-password">
+    <button class="btn btn-primary w-100 mt-4" type="submit">Sign in as {{ selected_role }}</button>
+  </form>
+</div></div>
+{% endblock %}

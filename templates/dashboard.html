@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="page-title">Dashboard</h1>
+<div class="stat-grid">
+{% for label,key in [('Students','students'),('Lecturers','lecturers'),('Courses','courses'),('Departments','departments'),('Programmes','programmes'),('Enrolments','enrolments')] %}
+<div class="stat-card"><span>{{ label }}</span><strong>{{ counts[key] }}</strong></div>
+{% endfor %}
+</div>
+<div class="row g-4 mt-2">
+<div class="col-lg-7"><div class="panel"><h2>Recent student registrations</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>Registration no.</th><th>Name</th><th>Department</th></tr></thead><tbody>
+{% for row in recent %}<tr><td>{{ row.registration_number }}</td><td>{{ row.first_name }} {{ row.last_name }}</td><td>{{ row.department }}</td></tr>
+{% else %}<tr><td colspan="3" class="empty">No student records found.</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+<div class="col-lg-5"><div class="panel"><h2>Recent academic activities</h2>
+{% for item in activities %}<div class="activity"><strong>{{ item.type }}</strong><span>{{ item.description }}</span></div>
+{% else %}<div class="empty">No academic activities found.</div>{% endfor %}
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Login Accounts{% endblock %}
+{% block content %}
+<h1 class="page-title">Login accounts</h1>
+<p>Student and lecturer accounts are created from their registration forms. Disable an account to block further sign-ins without deleting academic records.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.person_name }}</td><td>{{ row.username }}</td><td>{{ row.email }}</td><td>{{ row.role|title }}</td><td>{{ 'Active' if row.is_active else 'Disabled' }}</td><td>
+{% if row.id != session.account_id %}<form method="post" action="{{ url_for('account_toggle',account_id=row.id) }}"><button class="btn btn-sm {{ 'btn-outline-danger' if row.is_active else 'btn-outline-success' }}">{{ 'Disable' if row.is_active else 'Enable' }}</button></form>{% else %}<span class="text-muted">Current account</span>{% endif %}
+</td></tr>{% else %}<tr><td colspan="6" class="empty">No login accounts found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Lecturer Dashboard{% endblock %}
+{% block content %}
+<h1 class="page-title">Welcome, {{ lecturer.first_name }}</h1>
+<div class="panel mb-4"><strong>{{ lecturer.staff_number }}</strong> · {{ lecturer.department or 'Department not assigned' }}<br>{{ lecturer.email }}</div>
+<h2 class="h5 mb-3">My assigned courses</h2>
+<div class="row g-3">
+{% for course in courses %}<div class="col-md-6 col-xl-4"><div class="panel h-100">
+  <h2>{{ course.course_code }}</h2><p>{{ course.title }}</p>
+  <p>{{ course.credit_units }} credits · {{ course.enrolment_count }} enrolled · {{ course.result_count }} results</p>
+  <p>Class average: {{ course.average_marks if course.average_marks is not none else 'Not available' }}</p>
+  <a class="btn btn-primary" href="{{ url_for('lecturer_course',course_id=course.id) }}">Open course</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('lecturer_report',course_id=course.id) }}">Course report</a>
+</div></div>{% else %}<div class="col-12"><div class="panel empty">No courses are currently assigned to you.</div></div>{% endfor %}
+</div>
+{% endblock %}

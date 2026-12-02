@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Student Profile{% endblock %}
+{% block content %}
+<div class="toolbar"><h1 class="page-title">Student Profile</h1>{% if session.role=='administrator' %}<a class="btn btn-primary" href="{{ url_for('student_edit',student_id=student.id) }}">Edit student</a>{% endif %}</div>
+<div class="row g-4"><div class="col-lg-4"><div class="panel"><h2>{{ student.first_name }} {{ student.last_name }}</h2><p><strong>{{ student.registration_number }}</strong></p><p>{{ student.department }}<br>{{ student.programme }}</p><p>Year {{ student.year_of_study }} · {{ student.status }}</p><p>{{ student.email }}<br>{{ student.telephone }}</p></div></div>
+<div class="col-lg-8"><div class="panel"><h2>Academic history</h2><div class="table-responsive"><table class="table"><thead><tr><th>Course</th><th>Semester</th><th>Marks</th><th>Grade</th></tr></thead><tbody>{% for r in history %}<tr><td>{{ r.course_code }} - {{ r.title }}</td><td>{{ r.name }} {{ r.academic_year }}</td><td>{{ r.marks if r.marks is not none else 'Pending' }}</td><td>{{ r.grade or 'Pending' }}</td></tr>{% else %}<tr><td colspan="4" class="empty">No academic records found.</td></tr>{% endfor %}</tbody></table></div></div></div></div>
+{% endblock %}

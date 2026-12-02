@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<h1 class="page-title">Students</h1>
+<div class="toolbar"><form method="get"><input class="form-control" name="q" value="{{ search }}" placeholder="Search students"><select class="form-select" name="status"><option value="">All statuses</option><option {{ 'selected' if status=='Active' }}>Active</option><option {{ 'selected' if status=='Inactive' }}>Inactive</option></select><button class="btn btn-primary">Search</button></form><a class="btn btn-primary" href="{{ url_for('student_new') }}">Register student</a></div>
+<div class="table-wrap"><table class="table table-hover"><thead><tr><th>Registration no.</th><th>Name</th><th>Programme</th><th>Year</th><th>Status</th><th></th></tr></thead><tbody>
+{% for row in rows %}<tr><td><a href="{{ url_for('student_profile',student_id=row.id) }}">{{ row.registration_number }}</a></td><td>{{ row.first_name }} {{ row.last_name }}</td><td>{{ row.programme }}</td><td>{{ row.year_of_study }}</td><td>{{ row.status }}</td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('student_edit',student_id=row.id) }}">Edit</a></td></tr>
+{% else %}<tr><td colspan="6" class="empty">No student records found.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

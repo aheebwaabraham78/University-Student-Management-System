@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Student' if student else 'Register Student' }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ 'Edit Student' if student else 'Register Student' }}</h1>
+<form method="post" class="form-panel">
+<div class="row g-3">
+<div class="col-md-4"><label class="form-label">Registration number</label><input class="form-control" name="registration_number" value="{{ student.registration_number if student else '' }}" required></div>
+<div class="col-md-4"><label class="form-label">First name</label><input class="form-control" name="first_name" value="{{ student.first_name if student else '' }}" required></div>
+<div class="col-md-4"><label class="form-label">Last name</label><input class="form-control" name="last_name" value="{{ student.last_name if student else '' }}" required></div>
+<div class="col-md-4"><label class="form-label">Gender</label><select class="form-select" name="gender" required>{% for g in ['Male','Female','Other'] %}<option {{ 'selected' if student and student.gender==g }}>{{ g }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Email</label><input class="form-control" type="email" name="email" value="{{ student.email if student else '' }}" required></div>
+<div class="col-md-4"><label class="form-label">Telephone</label><input class="form-control" name="telephone" value="{{ student.telephone if student else '' }}"></div>
+<div class="col-md-4"><label class="form-label">Date of birth</label><input class="form-control" type="date" name="date_of_birth" value="{{ student.date_of_birth if student else '' }}"></div>
+<div class="col-md-4"><label class="form-label">Department</label><select class="form-select" name="department_id" required>{% for d in departments %}<option value="{{ d.id }}" {{ 'selected' if student and student.department_id==d.id }}>{{ d.name }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Programme</label><select class="form-select" name="programme_id" required>{% for p in programmes %}<option value="{{ p.id }}" {{ 'selected' if student and student.programme_id==p.id }}>{{ p.name }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Year of study</label><select class="form-select" name="year_of_study">{% for y in range(1,7) %}<option value="{{ y }}" {{ 'selected' if student and student.year_of_study==y }}>{{ y }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Status</label><select class="form-select" name="status"><option {{ 'selected' if student and student.status=='Active' }}>Active</option><option {{ 'selected' if student and student.status=='Inactive' }}>Inactive</option></select></div>
+</div><button class="btn btn-primary mt-4" type="submit">Save student</button><a class="btn btn-outline-secondary mt-4" href="{{ url_for('students') }}">Cancel</a>
+{% if not student %}
+<hr><h2 class="h5 mt-3">Optional student login account</h2>
+<p class="text-muted">Select the checkbox and provide a username and initial password to let this student sign in.</p>
+<div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="create_account" value="yes" id="create_account"><label class="form-check-label" for="create_account">Create student login account</label></div>
+<div class="row g-3"><div class="col-md-6"><label class="form-label">Login username</label><input class="form-control" name="account_username" autocomplete="off"></div><div class="col-md-6"><label class="form-label">Initial password (at least 10 characters)</label><input class="form-control" type="password" name="account_password" autocomplete="new-password"></div></div>
+{% endif %}
+</form>
+{% endblock %}

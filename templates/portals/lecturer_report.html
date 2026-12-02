@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Course Performance Report{% endblock %}
+{% block content %}
+<div class="report-header"><h1 class="page-title">Course Performance Report</h1><p><strong>{{ course.course_code }}</strong> — {{ course.title }}</p>
+<button class="btn btn-outline-primary report-actions" onclick="window.print()">Print report</button></div>
+<div class="report-summary">
+  <div>Enrolled: <strong>{{ summary.enrolments }}</strong></div><div>Graded: <strong>{{ summary.graded }}</strong></div>
+  <div>Average marks: <strong>{{ summary.average_marks if summary.average_marks is not none else '—' }}</strong></div>
+  <div>Range: <strong>{{ summary.minimum_marks if summary.minimum_marks is not none else '—' }}–{{ summary.maximum_marks if summary.maximum_marks is not none else '—' }}</strong></div>
+</div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Registration no.</th><th>Student</th><th>Semester</th><th>Marks</th><th>Grade</th></tr></thead><tbody>
+{% for row in results %}<tr><td>{{ row.registration_number }}</td><td>{{ row.first_name }} {{ row.last_name }}</td><td>{{ row.semester }} {{ row.academic_year }}</td><td>{{ row.marks if row.marks is not none else 'Pending' }}</td><td>{{ row.grade or 'Pending' }}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">No course enrolments found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
